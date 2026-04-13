@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0f1e" />
+    <meta name="description" content="Mini Social Learning Platform - Share questions, learn together, and get AI-powered assistance in a beautiful dark themed environment" />
+    
+    <!-- Primary Meta Tags -->
+    <title>Mini Social Learning | AI-Powered Learning Platform</title>
+    <meta name="title" content="Mini Social Learning | AI-Powered Learning Platform">
+    <meta name="description" content="Join our community of learners! Share questions, collaborate with peers, and get instant AI-powered assistance in a beautiful dark themed environment.">
+    <meta name="keywords" content="learning, social learning, AI assistant, education, programming, mathematics, science, community learning">
+    <meta name="author" content="Mini Social Learning">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://minisociallearning.com">
+    <meta property="og:title" content="Mini Social Learning | AI-Powered Learning Platform">
+    <meta property="og:description" content="Join our community of learners! Share questions, collaborate with peers, and get instant AI-powered assistance.">
+    <meta property="og:image" content="https://minisociallearning.com/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://minisociallearning.com">
+    <meta property="twitter:title" content="Mini Social Learning | AI-Powered Learning Platform">
+    <meta property="twitter:description" content="Join our community of learners! Share questions, collaborate with peers, and get instant AI-powered assistance.">
+    <meta property="twitter:image" content="https://minisociallearning.com/twitter-image.jpg">
+
+    <!-- Fonts and Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    
+    <style>
+      /* Preloader Styles - Beautiful Dark Theme Loading Animation */
+      .preloader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #0a0f1e;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.8s ease, visibility 0.8s ease;
+      }
+      
+      .preloader.fade-out {
+        opacity: 0;
+        visibility: hidden;
+      }
+      
+      .preloader-content {
+        text-align: center;
+        position: relative;
+        z-index: 2;
+      }
+      
+      .preloader-logo {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 25px;
+        background: linear-gradient(135deg, #667eea, #764ba2, #8b5cf6);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2.5rem;
+        box-shadow: 0 0 50px rgba(102, 126, 234, 0.5);
+        animation: preloaderPulse 2s ease infinite;
+      }
+      
+      @keyframes preloaderPulse {
+        0%, 100% {
+          transform: scale(1);
+          box-shadow: 0 0 50px rgba(102, 126, 234, 0.5);
+        }
+        50% {
+          transform: scale(1.1);
+          box-shadow: 0 0 80px rgba(102, 126, 234, 0.8);
+        }
+      }
+      
+      .preloader-spinner {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 20px;
+        border: 4px solid rgba(255, 255, 255, 0.1);
+        border-top-color: #667eea;
+        border-right-color: #764ba2;
+        border-bottom-color: #8b5cf6;
+        border-radius: 50%;
+        animation: preloaderSpin 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+        box-shadow: 0 0 30px rgba(102, 126, 234, 0.3);
+      }
+      
+      @keyframes preloaderSpin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      
+      .preloader-text {
+        color: white;
+        font-family: 'Inter', sans-serif;
+        font-size: 1.2rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-top: 15px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 10px 25px;
+        border-radius: 50px;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        animation: preloaderText 2s ease infinite;
+      }
+      
+      @keyframes preloaderText {
+        0%, 100% {
+          opacity: 0.8;
+        }
+        50% {
+          opacity: 1;
+          letter-spacing: 3px;
+        }
+      }
+      
+      .preloader-dots {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 20px;
+      }
+      
+      .preloader-dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        animation: preloaderDots 1.4s ease infinite;
+      }
+      
+      .preloader-dots span:nth-child(1) { animation-delay: 0s; }
+      .preloader-dots span:nth-child(2) { animation-delay: 0.2s; }
+      .preloader-dots span:nth-child(3) { animation-delay: 0.4s; }
+      .preloader-dots span:nth-child(4) { animation-delay: 0.6s; }
+      .preloader-dots span:nth-child(5) { animation-delay: 0.8s; }
+      
+      @keyframes preloaderDots {
+        0%, 100% {
+          transform: scale(0.5);
+          opacity: 0.5;
+        }
+        50% {
+          transform: scale(1.2);
+          opacity: 1;
+        }
+      }
+      
+      /* Background layers for preloader */
+      .preloader-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 1;
+      }
+      
+      .preloader-bg::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: 
+          radial-gradient(circle at 30% 40%, rgba(102, 126, 234, 0.15) 0%, transparent 40%),
+          radial-gradient(circle at 70% 60%, rgba(118, 75, 162, 0.15) 0%, transparent 40%);
+        animation: preloaderBgRotate 20s linear infinite;
+      }
+      
+      .preloader-bg::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: 
+          radial-gradient(circle at 15px 60px, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+          radial-gradient(circle at 72px 536px, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+          radial-gradient(circle at 185px 125px, rgba(255, 255, 255, 0.1) 2px, transparent 2px);
+        background-repeat: repeat;
+        background-size: 200px 200px;
+        animation: preloaderStars 4s ease infinite alternate;
+      }
+      
+      @keyframes preloaderBgRotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      
+      @keyframes preloaderStars {
+        0% {
+          opacity: 0.3;
+        }
+        100% {
+          opacity: 0.6;
+        }
+      }
+      
+      /* Root element styles */
+      #root {
+        opacity: 0;
+        transition: opacity 0.8s ease;
+      }
+      
+      #root.visible {
+        opacity: 1;
+      }
+    </style>
+    
+    <script>
+      // Preloader script to ensure smooth loading experience
+      (function() {
+        // Hide preloader when page is fully loaded
+        window.addEventListener('load', function() {
+          setTimeout(function() {
+            const preloader = document.getElementById('preloader');
+            const root = document.getElementById('root');
+            
+            if (preloader) {
+              preloader.classList.add('fade-out');
+            }
+            
+            if (root) {
+              root.classList.add('visible');
+            }
+            
+            // Remove preloader from DOM after animation
+            setTimeout(function() {
+              if (preloader && preloader.parentNode) {
+                preloader.parentNode.removeChild(preloader);
+              }
+            }, 800);
+          }, 500); // Small delay to ensure preloader is seen
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <div style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #0a0f1e;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-family: 'Inter', sans-serif;
+        text-align: center;
+        padding: 20px;
+      ">
+        <div>
+          <h1 style="font-size: 2rem; margin-bottom: 20px;">⚠️ JavaScript Required</h1>
+          <p style="font-size: 1.1rem; line-height: 1.6; max-width: 600px;">
+            We're sorry, but Mini Social Learning requires JavaScript to function properly. 
+            Please enable JavaScript in your browser settings to continue.
+          </p>
+        </div>
+      </div>
+    </noscript>
+
+    <!-- Beautiful Dark Theme Preloader -->
+    <div id="preloader" class="preloader">
+      <div class="preloader-bg"></div>
+      <div class="preloader-content">
+        <div class="preloader-logo">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <div class="preloader-spinner"></div>
+        <div class="preloader-text">Mini Social Learning</div>
+        <div class="preloader-dots">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="root"></div>
+  </body>
+</html>
